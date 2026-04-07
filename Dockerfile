@@ -7,7 +7,7 @@ WORKDIR /app
 # Copy package files first so Docker caches this layer
 # and only re-runs npm install when dependencies change
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # ── Stage 2: runtime ──────────────────────────────────────────────────────────
 # Start fresh from a minimal image — the builder stage is discarded
